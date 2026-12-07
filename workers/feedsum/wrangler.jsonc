@@ -1,0 +1,46 @@
+{
+    "name": "feedsum",
+    "main": "worker.js",
+    "compatibility_date": "2026-06-18",
+    "observability": {
+        "enabled": true
+    },
+    "ai": {
+        "binding": "AI"
+    },
+    "kv_namespaces": [
+        {
+            "binding": "RSSSUM_KV",
+            "id": "YOUR_KV_NAMESPACE_ID"
+        }
+    ],
+    "r2_buckets": [
+        {
+            "binding": "BUCKET",
+            "bucket_name": "your-r2-bucket"
+        }
+    ],
+    "services": [
+        {
+            "binding": "FEEDGATE",
+            "service": "feedgate"
+        },
+        {
+            "binding": "FEEDGEN",
+            "service": "feedgen"
+        },
+        {
+            "binding": "FEEDPOST",
+            "service": "feedpost"
+        },
+        {
+            "binding": "FEEDSERVE",
+            "service": "feedserve"
+        }
+    ],
+    "triggers": {
+        "crons": [
+            "0 * * * *"
+        ]
+    }
+}

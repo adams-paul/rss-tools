@@ -1,0 +1,35 @@
+{
+    "name": "feedpost",
+    "main": "worker.js",
+    "compatibility_date": "2026-05-28",
+    "observability": {
+        "enabled": true
+    },
+    "kv_namespaces": [
+        {
+            "binding": "KV",
+            "id": "YOUR_KV_NAMESPACE_ID"
+        }
+    ],
+    "r2_buckets": [
+        {
+            "binding": "BUCKET",
+            "bucket_name": "your-r2-bucket"
+        }
+    ],
+    "services": [
+        {
+            "binding": "FEEDGATE",
+            "service": "feedgate"
+        },
+        {
+            "binding": "FEEDWRITE",
+            "service": "feedwrite"
+        }
+    ],
+    "triggers": {
+        "crons": [
+            "0 * * * *"
+        ]
+    }
+}

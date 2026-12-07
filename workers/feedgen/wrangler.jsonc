@@ -1,0 +1,28 @@
+{
+    "name": "feedgen",
+    "main": "worker.js",
+    "compatibility_date": "2026-06-18",
+    "compatibility_flags": [
+        "nodejs_compat"
+    ],
+    "observability": {
+        "enabled": true
+    },
+    "kv_namespaces": [
+        {
+            "binding": "CACHE_KV",
+            "id": "YOUR_KV_NAMESPACE_ID"
+        }
+    ],
+    "services": [
+        {
+            "binding": "RELAY",
+            "service": "fetchrelay"
+        }
+    ],
+    "triggers": {
+        "crons": [
+            "0 6 * * *"
+        ]
+    }
+}

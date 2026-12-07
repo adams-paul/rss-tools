@@ -1,0 +1,33 @@
+{
+    "name": "feedgate",
+    "main": "worker.js",
+    "compatibility_date": "2026-03-29",
+    "observability": {
+        "enabled": true
+    },
+    "kv_namespaces": [
+        {
+            "binding": "FEEDGATE_KV",
+            "id": "YOUR_KV_NAMESPACE_ID"
+        },
+        {
+            "binding": "WEBHOOK_KV",
+            "id": "YOUR_KV_NAMESPACE_ID"
+        }
+    ],
+    "services": [
+        {
+            "binding": "FEEDGEN",
+            "service": "feedgen"
+        },
+        {
+            "binding": "FEEDPOST",
+            "service": "feedpost"
+        }
+    ],
+    "triggers": {
+        "crons": [
+            "0 * * * *"
+        ]
+    }
+}

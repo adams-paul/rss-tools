@@ -1,0 +1,14 @@
+{
+    "name": "clickcount",
+    "main": "worker.js",
+    "compatibility_date": "2026-08-29",
+    "observability": {
+        "enabled": true
+    },
+    "kv_namespaces": [
+        {
+            "binding": "FEEDGATE_KV",
+            "id": "YOUR_KV_NAMESPACE_ID"
+        }
+    ]
+}
